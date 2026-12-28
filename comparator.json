@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Prodinger.Semi.two_language_test",
+    "Prodinger.Semi.color_tail",
+    "Prodinger.Semi.color_tail_converse",
+    "Prodinger.Semi.recovery",
+    "Prodinger.Semi.question3_ordinary",
+    "Prodinger.Semi.question2_ordinary",
+    "Prodinger.Semi.ordinary_transfer",
+    "Prodinger.Semi.canonical_iff",
+    "Prodinger.Semi.transfer",
+    "Prodinger.Semi.question2",
+    "Prodinger.Semi.question3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

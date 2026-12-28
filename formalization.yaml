@@ -1,0 +1,85 @@
+version: "v0.4"
+project:
+  name: "Recovering filters from finite-index language classes"
+  description: >-
+    Finite-index right congruences over a finite alphabet and their dependence
+    on a left-quotient closed semifilter. For ordinary filters the largest
+    representative is recovered by two language tests. A unary counterexample
+    proves the necessity of a uniform bound on monochromatic runs for each step.
+  authors: ["PeiFeng Zeng"]
+  responsible_maintainers: ["PeiFeng Zeng"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.FL"]
+  msc2020: ["68Q45", "20M35"]
+sources:
+  - title: "Recovering filters from finite-index language classes"
+    type: "paper"
+    authors: ["PeiFeng Zeng"]
+    relationship: "formalizes"
+    location: "Companion manuscript, sections 2-5, 28 December 2026"
+    note: "Unpublished companion manuscript. The proofs and text were developed together. Priority is unknown."
+  - title: "A series of generalizations of an important class of congruences on semigroups"
+    authors: ["Yu-Qi Guo", "Shou-Feng Wang"]
+    type: "book"
+    relationship: "background"
+    location: "10,000 Scientific Problems: Mathematics, Science Press, 2009, pp. 61-63, questions 2 and 3 on p. 62"
+    note: "Titles translated from Chinese. Source of the problems, not the proofs."
+  - title: "Congruences defined by languages and filters"
+    authors: ["Helmut Prodinger"]
+    id: "https://doi.org/10.1016/S0019-9958(80)90123-0"
+    type: "paper"
+    relationship: "background"
+  - title: "A survey of combinatorial semigroups: characterizing and generalizing regular languages by semifilters"
+    authors: ["Yu-Qi Guo", "Shou-Feng Wang", "K. P. Shum"]
+    id: "https://lxbwk.njournal.sdu.edu.cn/CN/Y2010/V45/I6/1"
+    type: "paper"
+    relationship: "background"
+related_formalizations: []
+status:
+  scope: >-
+    The formalization uses all languages on a finite alphabet with words as
+    lists. Regularity is defined by finite index of Nerode equivalence. We
+    prove the transfer, classification, recovery, and coloring theorems. The
+    alternate module argument, illustrative examples and numerical index bounds
+    in the manuscript are not separate formal targets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "OpenAI Codex"
+      tool_setup: "Cooperating agents with local Lean 4.36.0 and Mathlib v4.36.0, strict single-file checks and axiom reports."
+      cost:
+        wall_time: "Not separately tracked"
+        spend_usd: "Not tracked"
+        hardware: "Local Lean checks on Windows; hosted model inference"
+      prompting_notes: "The human initiator provided the problem collection and requested problem selection, proof search, and Lean verification."
+  spend_usd: "Not tracked"
+  notes: "Codex selected the questions, developed the arguments, wrote the Lean code and drafted the manuscript."
+fidelity:
+  divergences: >-
+    Ordinary filters may be improper. The counterexample direction only
+    requires the one-letter alphabet Unit. Quantitative estimates, examples
+    and the alternate finite-presentation proof are outside the formal targets.
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "No part has been checked and understood by a human at release. Local Lean checks, axiom audits and statement comparisons are not human review or proof of priority."
+alignment:
+  namespace: "Prodinger.Semi"
+  statements:
+    - {source: "Theorem 2.1", lean: "Prodinger.Semi.transfer", module: "Solution", status: "proved"}
+    - {source: "Corollary 2.2, regularity", lean: "Prodinger.Semi.question2", module: "Solution", status: "proved"}
+    - {source: "Section 2, finite tables", lean: "Prodinger.Semi.question3", module: "Solution", status: "proved"}
+    - {source: "Theorem 3.1, reverse direction", lean: "Prodinger.Semi.color_tail", module: "Solution", status: "proved"}
+    - {source: "Theorem 3.1 with Lemma 4.1", lean: "Prodinger.Semi.two_language_test", module: "Solution", status: "proved"}
+    - {source: "Theorem 3.1, supersets", lean: "Prodinger.Semi.recovery", module: "Solution", status: "proved"}
+    - {source: "Theorem 4.2, unary necessity", lean: "Prodinger.Semi.color_tail_converse", module: "Solution", status: "proved"}
+    - {source: "Theorem 5.1, inclusion", lean: "Prodinger.Semi.ordinary_transfer", module: "Solution", status: "proved"}
+    - {source: "Theorem 5.1, both inclusions", lean: "Prodinger.Semi.question3_ordinary", module: "Solution", status: "proved"}
+    - {source: "Theorem 5.1, equality", lean: "Prodinger.Semi.canonical_iff", module: "Solution", status: "proved"}
+    - {source: "Corollary 5.2", lean: "Prodinger.Semi.question2_ordinary", module: "Solution", status: "proved"}
+acknowledgements: "Lean, Mathlib, and OpenAI Codex. Guo and Wang supplied the questions."
